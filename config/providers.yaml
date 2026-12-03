@@ -1,0 +1,44 @@
+# Which model does which job. Change a "default" here to switch providers.
+# API keys live in .env (never committed): ANTHROPIC_API_KEY, OPENAI_API_KEY,
+# GOOGLE_API_KEY, XAI_API_KEY.
+
+vision:
+  default: anthropic        # options: anthropic, openai, google, xai, local
+  local: qwen3_vl_2b        # used for local_only sessions; not built yet, so those stay undescribed
+  effort: low               # anthropic only: low | medium | high (more = slower, costlier)
+  refusal_fallback: true    # anthropic only: if the model declines, retry on a fallback model
+  batch_min: 20             # anthropic only: 20+ moments waiting -> Batch API (half price, minutes to
+                            # an hour, rarely up to 24 h). 0 = always one call at a time.
+  models:                   # anthropic id is current; check the others before first use
+    anthropic: claude-opus-5-5     # cheaper option: claude-sonnet-5-5
+    openai: gpt-5
+    google: gemini-2.5-flash
+    xai: grok-4
+
+strategy:
+  default: anthropic
+
+transcription:
+  default: faster_whisper_local
+
+board:                      # indexer.draft: AI fills the planning board (text only, no images)
+  default: anthropic        # options: anthropic, openai, google, xai
+  effort: medium
+  max_tokens: 16000
+  refusal_fallback: true
+  models:
+    anthropic: claude-opus-5-5
+    openai: gpt-5
+    google: gemini-2.5-pro
+    xai: grok-4
+
+light:                      # simple text jobs: caption + hashtags (postkit), applying notes (revise)
+  default: anthropic
+  effort: low
+  max_tokens: 8000
+  refusal_fallback: true
+  models:
+    anthropic: claude-sonnet-5-5   # half Opus price; switch back to claude-opus-5-5 if quality drops
+    openai: gpt-5
+    google: gemini-2.5-flash
+    xai: grok-4

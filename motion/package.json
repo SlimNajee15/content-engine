@@ -1,0 +1,19 @@
+{
+  "name": "content-engine-motion",
+  "private": true,
+  "description": "Motion graphics (Remotion) for the content engine. Each graphic is a reusable, branded template.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}

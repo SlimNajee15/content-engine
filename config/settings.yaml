@@ -1,0 +1,56 @@
+# One file per machine and per creator. Setup (README.md) fills these in; nothing else needs paths.
+# Full Windows paths in single quotes. Folders are created on first use, except `raw`, which must
+# already hold your footage (the engine only ever READS from it).
+
+creator:
+  name: 'Your Name'                   # how you sign off on the end card
+  who: 'creator'                      # one word for the person on camera: chef, coach, builder, stylist...
+  niche: 'short-form video creator'   # e.g. 'home cooking', 'fitness coaching', 'small-business marketing'
+  audience: 'people interested in this niche'   # who should learn something from the videos
+  hashtag_hint: 'your niche'          # words the caption writer mixes into niche hashtags
+
+paths:
+  raw: 'C:\ContentEngine\Raw'                  # your camera footage (read only, never changed)
+  cache: 'C:\ContentEngineCache'               # proxies, frames, audio, tools (keep out of cloud sync)
+  db: 'db\media.sqlite'                        # relative to repo root
+  exports: 'C:\ContentEngine\Index'            # spreadsheets of every moment and shoot day
+  boards: 'C:\ContentEngine\Boards'            # planning boards (humans edit these)
+  cuts: 'C:\ContentEngine\Cuts'                # finished videos, _POST files, posting kits
+  node: 'C:\ContentEngineCache\tools\node'     # portable Node.js for the motion graphics (setup downloads it)
+  brand: demo-blue                             # default brand folder in brands/
+
+register:
+  extensions: [.mp4, .mov]        # .mov = iPhone footage
+  fingerprint_chunk_mb: 4
+
+sessions:
+  gap_minutes: 90
+  default_privacy: local_only      # safe default; a human switches sessions to cloud_ok
+
+proxy:
+  height: 540
+  # tries GPU decode + NVENC first, then CPU decode + NVENC, then CPU only (libx264)
+  bitrate: 2M
+  audio_bitrate: 96k
+
+transcribe:
+  model: large-v3-turbo
+  device: cuda                     # NVIDIA graphics card. No NVIDIA card: set cpu (slower, still works)
+  compute_type: int8
+  language: en                     # set to null for auto-detect
+
+segment:
+  min_seconds: 3
+  max_seconds: 30
+  pause_seconds: 2.0
+  scene_threshold: 0.35            # ffmpeg scene score that counts as a big framing/motion change
+  hard_cut_score: 0.5              # at or above this it is labelled a hard cut
+  framing_percentile: 90           # 1-second frame difference must beat this percentile of the file
+  framing_floor: 40                # ...and this absolute level (0-255 grey scale)
+
+frames:
+  per_moment: 3
+  width: 512
+
+render:
+  concurrency: 4               # Remotion render threads. More is rarely faster (video decoding is the limit)

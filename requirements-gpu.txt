@@ -1,0 +1,4 @@
+# Extra libraries so transcription runs on an NVIDIA graphics card (much faster).
+# Skip this file if you have no NVIDIA card, and set transcribe.device: cpu in config/settings.yaml.
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.28.1.4

@@ -1,0 +1,9 @@
+# Python 3.11. Install into .venv only:  .venv\Scripts\python -m pip install -r requirements.txt
+anthropic==2.14.0
+faster-whisper==1.2.1
+numpy==2.4.6
+openpyxl==3.1.5
+python-dotenv==1.2.4
+PyYAML==6.0.4
+yt-dlp==2026.11.23          # only for `indexer.study` (downloading reference videos to study privately)
+# openai                    # only if you switch a job to openai / google / xai in config/providers.yaml

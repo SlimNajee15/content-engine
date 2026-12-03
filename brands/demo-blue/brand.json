@@ -1,0 +1,23 @@
+{
+  "name": "Demo Brand",
+  "slug": "demo-blue",
+  "direction": "(fill in: three or four words for the look, e.g. quiet, confident, warm)",
+  "colors": {
+    "dark_bg": "#12161C",
+    "light_bg": "#F2F4F6",
+    "on_dark": "#F2F4F6",
+    "on_light": "#12161C",
+    "accent": "#2F6FA8",
+    "accent_deep": "#23537E",
+    "muted_on_dark": "#CACCCF",
+    "muted_on_light": "#707378",
+    "surface_light": "#FAFBFB",
+    "problem": "#C4523C"
+  },
+  "font": "'Montserrat', 'Segoe UI', Arial, sans-serif",
+  "logo": {},
+  "captions": {
+    "emphasis_color": "#2F6FA8"
+  },
+  "colors_found_in_logos": []
+}
